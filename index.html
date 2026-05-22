@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResolveDesk — Enterprise Help Desk Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg"><div class="login-glow"></div></div>
+  <button class="login-theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+    <i class="ti ti-sun" id="themeIconLogin"></i>
+  </button>
+  <div class="login-card fade-in">
+    <div class="login-logo">
+      <div class="login-logo-icon"><i class="ti ti-headset"></i></div>
+      <span class="login-logo-text">ResolveDesk</span>
+    </div>
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-sub">Sign in to your enterprise help desk portal</p>
+    <div class="form-group">
+      <label class="form-label">Email address</label>
+      <input class="form-input" type="email" placeholder="admin@company.com" value="admin@company.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" placeholder="••••••••" value="password">
+    </div>
+    <button class="btn-primary" onclick="login('SuperAdmin')">
+      <i class="ti ti-login"></i>&nbsp; Sign in to ResolveDesk
+    </button>
+    <div class="login-divider">or sign in as</div>
+    <div class="demo-roles">
+      <button class="demo-role-btn" onclick="login('SuperAdmin')"><strong>Super Admin</strong>Full system access</button>
+      <button class="demo-role-btn" onclick="login('DeptAdmin')"><strong>Dept Admin</strong>Department manager</button>
+      <button class="demo-role-btn" onclick="login('Agent')"><strong>Support Agent</strong>Handle tickets</button>
+      <button class="demo-role-btn" onclick="login('User')"><strong>End User</strong>Submit requests</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP SCREEN -->
+<div id="appScreen" class="screen">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo-icon"><i class="ti ti-headset"></i></div>
+      <span class="sb-logo-text">ResolveDesk</span>
+    </div>
+    <div class="sb-body" id="sbBody">
+      <div class="sb-section-label">Main</div>
+      <div class="sb-item active" data-view="dashboard" onclick="navigate('dashboard',this)">
+        <i class="ti ti-layout-dashboard sb-icon"></i><span class="sb-label">Dashboard</span>
+      </div>
+      <div class="sb-item" data-view="tickets" onclick="navigate('tickets',this)">
+        <i class="ti ti-ticket sb-icon"></i><span class="sb-label">Tickets</span>
+        <span class="sb-badge">23</span>
+      </div>
+      <div class="sb-item" data-view="kanban" onclick="navigate('kanban',this)">
+        <i class="ti ti-layout-kanban sb-icon"></i><span class="sb-label">Board View</span>
+      </div>
+      <div class="sb-section-label">Management</div>
+      <div class="sb-item" data-view="departments" onclick="navigate('departments',this)">
+        <i class="ti ti-building sb-icon"></i><span class="sb-label">Departments</span>
+      </div>
+      <div class="sb-item" data-view="users" onclick="navigate('users',this)">
+        <i class="ti ti-users sb-icon"></i><span class="sb-label">Users & Agents</span>
+      </div>
+      <div class="sb-section-label">Insights</div>
+      <div class="sb-item" data-view="analytics" onclick="navigate('analytics',this)">
+        <i class="ti ti-chart-bar sb-icon"></i><span class="sb-label">Analytics</span>
+      </div>
+      <div class="sb-item" data-view="kb" onclick="navigate('kb',this)">
+        <i class="ti ti-book sb-icon"></i><span class="sb-label">Knowledge Base</span>
+      </div>
+      <div class="sb-section-label">Other</div>
+      <div class="sb-item" data-view="notifications" onclick="navigate('notifications',this)">
+        <i class="ti ti-bell sb-icon"></i><span class="sb-label">Notifications</span>
+        <span class="sb-badge">5</span>
+      </div>
+      <div class="sb-item" data-view="settings" onclick="navigate('settings',this)">
+        <i class="ti ti-settings sb-icon"></i><span class="sb-label">Settings</span>
+      </div>
+    </div>
+    <div class="sb-bottom">
+      <button class="sb-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar">
+        <i class="ti ti-layout-sidebar-left-collapse" id="collapseIcon"></i>
+      </button>
+      <div class="sb-user" onclick="navigate('profile',this)">
+        <div class="sb-avatar" id="sbAvatar">SA</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sbUserName">Sarah Mitchell</div>
+          <div class="sb-user-role" id="sbUserRole">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-area">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-breadcrumb" id="topbarBread"><span>Home</span></div>
+      </div>
+      <div class="topbar-search">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Search tickets, users, articles..." id="globalSearch">
+      </div>
+      <div class="topbar-actions">
+        <button class="tb-icon-btn" onclick="toggleTheme()" title="Toggle theme">
+          <i class="ti ti-sun" id="themeIconApp"></i>
+        </button>
+        <button class="tb-icon-btn" onclick="navigate('notifications',document.querySelector('[data-view=notifications]'))" title="Notifications">
+          <i class="ti ti-bell"></i><span class="tb-notif-dot"></span>
+        </button>
+        <button class="btn btn-blue btn-sm" onclick="openCreateTicket()">
+          <i class="ti ti-plus"></i> New Ticket
+        </button>
+        <div class="tb-avatar" id="topAvatar" onclick="navigate('profile',null)">SA</div>
+      </div>
+    </div>
+
+    <div class="page-content" id="pageContent"><!-- views rendered here --></div>
+  </div>
+</div>
+
+<!-- CREATE TICKET MODAL -->
+<div class="modal-overlay" id="ticketModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Create New Ticket</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:1px">Fill in the details to submit a support request</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="app-form-group">
+        <label class="app-form-label">Subject *</label>
+        <input class="app-form-input" type="text" placeholder="Brief description of the issue">
+      </div>
+      <div class="app-form-group">
+        <label class="app-form-label">Description *</label>
+        <textarea class="app-form-input" rows="4" placeholder="Detailed description of the problem, steps to reproduce, impact..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="app-form-group">
+          <label class="app-form-label">Department *</label>
+          <select class="app-form-input">
+            <option>IT Support</option><option>Infrastructure</option><option>Software Support</option>
+            <option>Network</option><option>Finance</option><option>HR</option>
+            <option>Security</option><option>Facilities</option><option>Operations</option>
+          </select>
+        </div>
+        <div class="app-form-group">
+          <label class="app-form-label">Priority *</label>
+          <select class="app-form-input">
+            <option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="app-form-group">
+          <label class="app-form-label">Category</label>
+          <select class="app-form-input">
+            <option>Hardware</option><option>Software</option><option>Network</option>
+            <option>Account Access</option><option>Security Incident</option><option>Other</option>
+          </select>
+        </div>
+        <div class="app-form-group">
+          <label class="app-form-label">Assign to Agent</label>
+          <select class="app-form-input">
+            <option>Auto-assign</option><option>James Kowalski</option><option>Maria Santos</option>
+            <option>David Chen</option><option>Priya Sharma</option>
+          </select>
+        </div>
+      </div>
+      <div class="app-form-group">
+        <label class="app-form-label">Tags</label>
+        <div class="tag-input-wrap">
+          <span class="tag-chip">network <i class="ti ti-x" style="font-size:10px;cursor:pointer"></i></span>
+          <span class="tag-chip">vpn <i class="ti ti-x" style="font-size:10px;cursor:pointer"></i></span>
+          <input style="border:none;background:none;outline:none;font-size:12px;color:var(--text1);min-width:80px" placeholder="Add tag...">
+        </div>
+      </div>
+      <div class="app-form-group">
+        <label class="app-form-label">Attachments</label>
+        <div style="border:2px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)" onmouseenter="this.style.borderColor='var(--primary)'" onmouseleave="this.style.borderColor='var(--border)'">
+          <i class="ti ti-upload" style="font-size:24px;color:var(--text3)"></i>
+          <p style="font-size:12.5px;color:var(--text3);margin-top:6px">Drop files here or <span style="color:var(--primary);cursor:pointer">browse</span></p>
+          <p style="font-size:11px;color:var(--text3);margin-top:2px">Max 25MB per file • PNG, JPG, PDF, ZIP</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-outline" onclick="closeModal()"><i class="ti ti-device-floppy"></i> Save Draft</button>
+      <button class="btn btn-blue" onclick="submitTicket()"><i class="ti ti-send"></i> Submit Ticket</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</body>
+</html>
